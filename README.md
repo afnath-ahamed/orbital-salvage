@@ -50,6 +50,7 @@ After setup, launch the game from the repository root.
 
 Click **Play** or press **Enter** to start or restart. Hold **Left** or **Right** to move the ship and press **Space** to fire. Up to four pulses can be active at once. Press **Q**, **Esc**, or close the window to quit.
 
+See the opening and active gameplay screens and follow a round from Play to Game Over. [Practical game preview](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#78-practical-game-preview)
 
 ## Game assets
 
