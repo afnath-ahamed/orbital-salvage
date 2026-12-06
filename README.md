@@ -6,7 +6,7 @@ Orbital Salvage is a Python arcade game in development, built with Pygame. Pilot
 
 The integrated game is playable from **Play** through **Game Over** and restart. Hit probes with pulses to earn points, and clear the fleet to advance a level and face a faster wave. The scoreboard shows your score, session best, level, and remaining ships. Each round starts with three ships. After the third loss, the title bar shows **Game Over** and Play returns. Starting a new round resets the score, level, ships, and fleet speed while keeping the session best.
 
-See the [Phase 04 project integration guide](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#7-phase-04--project-integration) for the file structure, object relationships, and frame-by-frame data flow.
+The Phase 04 guide covers the file structure, object relationships, and frame-by-frame data flow. It also explains how the finished controller updates the scoreboard during play and on restart. [Project integration guide](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#7-phase-04--project-integration) · [Final controller and scoreboard walkthrough](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#75-final-integrated-main-controller)
 
 ## Setup
 
