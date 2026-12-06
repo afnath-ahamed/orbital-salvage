@@ -29,6 +29,7 @@ class OrbitalSalvage:
         self.ship = Ship(self.screen, self.settings.ship_width)
         self.pulses = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
+        self.fleet_direction = 1  # 1 moves right, -1 moves left.
         self._create_fleet()
 
     def run_game(self):
@@ -37,6 +38,7 @@ class OrbitalSalvage:
             self._check_events()
             self.ship.update(self.settings.ship_speed)
             self._update_pulses()
+            self._update_aliens()
             self._update_screen()
 
             # Limit the loop to about 60 frames per second.
@@ -101,6 +103,31 @@ class OrbitalSalvage:
         for y in range(alien_height, last_y + 1, 2 * alien_height):
             for x in range(alien_width, last_x + 1, 2 * alien_width):
                 self.aliens.add(Alien(image, (x, y)))
+
+    def _update_aliens(self):
+        """Move the fleet up to the leading edge, then turn if needed."""
+        if not self.aliens:
+            return
+
+        if self.fleet_direction == 1:
+            rightmost = max(alien.x + alien.rect.width for alien in self.aliens)
+            room = self.screen.get_width() - rightmost
+        else:
+            room = min(alien.x for alien in self.aliens)
+
+        speed = self.settings.alien_speed
+        distance = min(speed, room) * self.fleet_direction
+        self.aliens.update(distance)
+
+        if speed >= room:
+            self._change_fleet_direction()
+
+    def _change_fleet_direction(self):
+        """Drop every probe once and reverse the shared direction."""
+        for alien in self.aliens:
+            alien.rect.y += self.settings.fleet_drop
+
+        self.fleet_direction *= -1
 
     def _update_screen(self):
         """Draw and present the current frame."""

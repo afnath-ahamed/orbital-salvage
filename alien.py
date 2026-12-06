@@ -21,3 +21,9 @@ class Alien(Sprite):
 
         # Give each probe its own rectangle for positioning.
         self.rect = self.image.get_rect(topleft=position)
+        self.x = float(self.rect.x)
+
+    def update(self, distance):
+        """Move horizontally by the distance chosen for the fleet."""
+        self.x += distance
+        self.rect.x = int(self.x)

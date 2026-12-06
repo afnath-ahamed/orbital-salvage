@@ -24,3 +24,7 @@ class Settings:
 
         # Alien probe width in pixels.
         self.alien_width = 80
+
+        # Fleet movement in pixels.
+        self.alien_speed = 1.0  # Horizontal pixels per update
+        self.fleet_drop = 10    # Vertical pixels per turn
