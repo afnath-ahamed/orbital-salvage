@@ -197,6 +197,8 @@ class OrbitalSalvage:
 
             self.stats.score += self.settings.probe_points * len(hit_probes)
             self.scoreboard.prep_score()
+            if self.stats.update_high_score():
+                self.scoreboard.prep_high_score()
 
         if collisions and not self.aliens:
             self.pulses.empty()
