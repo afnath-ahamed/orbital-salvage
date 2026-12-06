@@ -2,6 +2,8 @@ import sys
 
 import pygame
 
+from settings import Settings
+
 
 class OrbitalSalvage:
     """Manage game resources and behavior."""
@@ -10,15 +12,17 @@ class OrbitalSalvage:
         # Initialize Pygame before creating the window.
         pygame.init()
 
+        # Create one settings object for this game.
+        self.settings = Settings()
+
         # Create a clock to control how fast the game loop runs.
         self.clock = pygame.time.Clock()
 
-        # Open a window 1200 pixels wide and 800 pixels tall.
-        self.screen = pygame.display.set_mode((1200, 800))
+        # Open the window using the configured dimensions.
+        self.screen = pygame.display.set_mode(
+            (self.settings.screen_width, self.settings.screen_height)
+        )
         pygame.display.set_caption("Orbital Salvage")
-
-        # RGB values for a light-gray background.
-        self.bg_color = (230, 230, 230)
 
     def run_game(self):
         """Run the game loop until the window closes."""
@@ -31,7 +35,7 @@ class OrbitalSalvage:
                     sys.exit()
 
             # Fill the window with the background color and show the frame.
-            self.screen.fill(self.bg_color)
+            self.screen.fill(self.settings.bg_color)
             pygame.display.flip()
 
             # Limit the loop to about 60 frames per second.
