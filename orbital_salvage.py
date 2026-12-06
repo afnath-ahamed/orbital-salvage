@@ -2,6 +2,7 @@ import sys
 
 import pygame
 
+from pulse import Pulse
 from settings import Settings
 from ship import Ship
 
@@ -25,12 +26,14 @@ class OrbitalSalvage:
         )
         pygame.display.set_caption("Orbital Salvage")
         self.ship = Ship(self.screen, self.settings.ship_width)
+        self.pulses = pygame.sprite.Group()
 
     def run_game(self):
         """Run the game loop until the window closes."""
         while True:
             self._check_events()
             self.ship.update(self.settings.ship_speed)
+            self._update_pulses()
             self._update_screen()
 
             # Limit the loop to about 60 frames per second.
@@ -55,6 +58,8 @@ class OrbitalSalvage:
             self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = True
+        elif event.key == pygame.K_SPACE:
+            self._fire_pulse()
         elif event.key in (pygame.K_q, pygame.K_ESCAPE):
             pygame.quit()
             sys.exit()
@@ -67,9 +72,25 @@ class OrbitalSalvage:
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = False
 
+    def _fire_pulse(self):
+        """Add a pulse when there is room in the group."""
+        if len(self.pulses) < self.settings.pulses_allowed:
+            self.pulses.add(Pulse(self.settings, self.ship.rect.midtop))
+
+    def _update_pulses(self):
+        """Move every pulse and remove pulses that have left the window."""
+        self.pulses.update()
+
+        # sprites() returns a list, so removing from the group is safe here.
+        for pulse in self.pulses.sprites():
+            if pulse.rect.bottom <= 0:
+                self.pulses.remove(pulse)
+
     def _update_screen(self):
         """Draw and present the current frame."""
         self.screen.fill(self.settings.bg_color)
+        for pulse in self.pulses:
+            pulse.draw(self.screen)
         self.ship.blitme()
         pygame.display.flip()
 

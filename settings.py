@@ -14,3 +14,10 @@ class Settings:
 
         # Horizontal movement in pixels per update.
         self.ship_speed = 1.5
+
+        # Settings for the pulses fired with Space.
+        self.pulse_speed = 2.0
+        self.pulse_width = 3
+        self.pulse_height = 15
+        self.pulse_color = (35, 90, 150)
+        self.pulses_allowed = 4
