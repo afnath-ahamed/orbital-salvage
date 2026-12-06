@@ -17,11 +17,12 @@ class Ship:
         height = round(image.get_height() * width / image.get_width())
         self.image = pygame.transform.smoothscale(image, (width, height))
 
-        # Align the ship's bottom midpoint with the window's bottom midpoint.
         self.rect = self.image.get_rect()
-        self.rect.midbottom = self.screen.get_rect().midbottom
+        self.center_ship()
 
-        # Keep the fractional position separately from the drawing rectangle.
+    def center_ship(self):
+        """Return to the starting position and clear held movement."""
+        self.rect.midbottom = self.screen.get_rect().midbottom
         self.x = float(self.rect.x)
         self.moving_left = False
         self.moving_right = False

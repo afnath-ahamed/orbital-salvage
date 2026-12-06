@@ -28,3 +28,7 @@ class Settings:
         # Fleet movement in pixels.
         self.alien_speed = 1.0  # Horizontal pixels per update
         self.fleet_drop = 10    # Vertical pixels per turn
+
+        # Starting ships and the pause after losing one.
+        self.ship_limit = 3
+        self.respawn_delay_ms = 500

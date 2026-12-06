@@ -3,6 +3,7 @@ import sys
 import pygame
 
 from alien import Alien, load_alien_image
+from game_stats import GameStats
 from pulse import Pulse
 from settings import Settings
 from ship import Ship
@@ -26,6 +27,8 @@ class OrbitalSalvage:
             (self.settings.screen_width, self.settings.screen_height)
         )
         pygame.display.set_caption("Orbital Salvage")
+        self.stats = GameStats(self.settings)
+        self.respawn_until = 0
         self.ship = Ship(self.screen, self.settings.ship_width)
         self.pulses = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
@@ -36,14 +39,23 @@ class OrbitalSalvage:
         """Run the game loop until the window closes."""
         while True:
             self._check_events()
-            self.ship.update(self.settings.ship_speed)
-            self._update_pulses()
-            self._update_aliens()
-            self._check_pulse_alien_collisions()
+            if self._gameplay_ready():
+                self.ship.update(self.settings.ship_speed)
+                self._update_pulses()
+                self._update_aliens()
+                self._check_pulse_alien_collisions()
+                self._check_ship_damage()
             self._update_screen()
 
             # Limit the loop to about 60 frames per second.
             self.clock.tick(60)
+
+    def _gameplay_ready(self):
+        """Return whether the player has a ship and the pause has ended."""
+        return (
+            self.stats.ships_left > 0
+            and pygame.time.get_ticks() >= self.respawn_until
+        )
 
     def _check_events(self):
         """Handle pending window and keyboard events."""
@@ -59,6 +71,13 @@ class OrbitalSalvage:
 
     def _check_keydown_events(self, event):
         """Start movement or exit when a key is pressed."""
+        if event.key in (pygame.K_q, pygame.K_ESCAPE):
+            pygame.quit()
+            sys.exit()
+
+        if not self._gameplay_ready():
+            return
+
         # A movement flag stays on so ship.update() can move the ship each frame.
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = True
@@ -66,9 +85,6 @@ class OrbitalSalvage:
             self.ship.moving_left = True
         elif event.key == pygame.K_SPACE:
             self._fire_pulse()
-        elif event.key in (pygame.K_q, pygame.K_ESCAPE):
-            pygame.quit()
-            sys.exit()
 
     def _check_keyup_events(self, event):
         """Stop movement in the released direction."""
@@ -143,6 +159,28 @@ class OrbitalSalvage:
             self.pulses.empty()
             self.fleet_direction = 1
             self._create_fleet()
+
+    def _check_ship_damage(self):
+        """Check whether the ship or the bottom edge was reached."""
+        ship_hit = pygame.sprite.spritecollideany(self.ship, self.aliens) is not None
+        bottom_reached = any(
+            alien.rect.bottom >= self.screen.get_height()
+            for alien in self.aliens
+        )
+        if ship_hit or bottom_reached:
+            self._ship_hit()
+
+    def _ship_hit(self):
+        """Deduct one ship and prepare a respawn if any remain."""
+        self.stats.ships_left -= 1
+        self.pulses.empty()
+        self.aliens.empty()
+        self.ship.center_ship()
+
+        if self.stats.ships_left > 0:
+            self.fleet_direction = 1
+            self._create_fleet()
+            self.respawn_until = pygame.time.get_ticks() + self.settings.respawn_delay_ms
 
     def _update_screen(self):
         """Draw and present the current frame."""
