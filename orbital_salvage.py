@@ -29,20 +29,24 @@ class OrbitalSalvage:
     def run_game(self):
         """Run the game loop until the window closes."""
         while True:
-            # Check for window and input events each frame.
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    # Shut down Pygame, then exit the program.
-                    pygame.quit()
-                    sys.exit()
-
-            # Fill the background, draw the ship, and show the frame.
-            self.screen.fill(self.settings.bg_color)
-            self.ship.blitme()
-            pygame.display.flip()
+            self._check_events()
+            self._update_screen()
 
             # Limit the loop to about 60 frames per second.
             self.clock.tick(60)
+
+    def _check_events(self):
+        """Handle pending window events."""
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+    def _update_screen(self):
+        """Draw and present the current frame."""
+        self.screen.fill(self.settings.bg_color)
+        self.ship.blitme()
+        pygame.display.flip()
 
 
 # Start the game only when this file is run directly.
