@@ -30,10 +30,10 @@ class OrbitalSalvage:
         )
         pygame.display.set_caption("Orbital Salvage")
         self.stats = GameStats(self.settings)
-        self.scoreboard = Scoreboard(self.screen, self.stats)
         self.game_active = False
         self.respawn_until = 0
         self.ship = Ship(self.screen, self.settings.ship_width)
+        self.scoreboard = Scoreboard(self.screen, self.stats, self.ship.image)
         self.pulses = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
         self.fleet_direction = 1  # 1 moves right, -1 moves left.

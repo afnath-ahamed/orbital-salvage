@@ -2,12 +2,19 @@ import pygame
 
 
 class Scoreboard:
-    """Prepare and draw the level and scores."""
+    """Prepare and draw the level, scores, and remaining ships."""
 
-    def __init__(self, screen, stats):
+    def __init__(self, screen, stats, ship_image):
         self.screen = screen
         self.stats = stats
         self.font = pygame.font.Font(None, 48)
+
+        icon_width = 24
+        icon_height = round(ship_image.get_height() * icon_width / ship_image.get_width())
+        self.ship_icon = pygame.transform.smoothscale(
+            ship_image, (icon_width, icon_height)
+        )
+
         self.prep_score()
         self.prep_high_score()
         self.prep_level()
@@ -43,3 +50,13 @@ class Scoreboard:
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.high_score_image, self.high_score_rect)
         self.screen.blit(self.level_image, self.level_rect)
+        self.show_ships()
+
+    def show_ships(self):
+        """Draw one icon per remaining ship beside the level label."""
+        start_x = self.level_rect.right + 16
+        stride = self.ship_icon.get_width() + 6
+        y = self.level_rect.centery - self.ship_icon.get_height() // 2
+
+        for index in range(self.stats.ships_left):
+            self.screen.blit(self.ship_icon, (start_x + index * stride, y))
