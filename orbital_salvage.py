@@ -39,6 +39,7 @@ class OrbitalSalvage:
             self.ship.update(self.settings.ship_speed)
             self._update_pulses()
             self._update_aliens()
+            self._check_pulse_alien_collisions()
             self._update_screen()
 
             # Limit the loop to about 60 frames per second.
@@ -128,6 +129,20 @@ class OrbitalSalvage:
             alien.rect.y += self.settings.fleet_drop
 
         self.fleet_direction *= -1
+
+    def _check_pulse_alien_collisions(self):
+        """Remove hit probes and rebuild the fleet when the last one is cleared."""
+        collisions = pygame.sprite.groupcollide(
+            self.pulses,
+            self.aliens,
+            True,
+            True,
+        )
+
+        if collisions and not self.aliens:
+            self.pulses.empty()
+            self.fleet_direction = 1
+            self._create_fleet()
 
     def _update_screen(self):
         """Draw and present the current frame."""
