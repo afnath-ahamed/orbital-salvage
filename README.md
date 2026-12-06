@@ -54,6 +54,24 @@ See the opening and active gameplay screens and follow a round from Play to Game
 
 Use the 32-check plan to verify a complete round and troubleshoot failed checks. [Phase 05 acceptance checklist](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#project-acceptance-checklist)
 
+## Run the tests
+
+After setup, run the unit tests from the repository root. They cover game settings, fleet difficulty, and round statistics without opening a window.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+**macOS and Linux**
+
+```sh
+./.venv/bin/python -m pytest -q
+```
+
+Expected result is **11 passed**. [Phase 05 pytest walkthrough](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#automated-testing-with-pytest)
+
 ## Game assets
 
 - `assets/images/ship.png` is the player recovery craft.
