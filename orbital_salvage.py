@@ -2,6 +2,7 @@ import sys
 
 import pygame
 
+from alien import Alien
 from pulse import Pulse
 from settings import Settings
 from ship import Ship
@@ -27,6 +28,8 @@ class OrbitalSalvage:
         pygame.display.set_caption("Orbital Salvage")
         self.ship = Ship(self.screen, self.settings.ship_width)
         self.pulses = pygame.sprite.Group()
+        self.aliens = pygame.sprite.Group()
+        self._create_fleet()
 
     def run_game(self):
         """Run the game loop until the window closes."""
@@ -86,12 +89,17 @@ class OrbitalSalvage:
             if pulse.rect.bottom <= 0:
                 self.pulses.remove(pulse)
 
+    def _create_fleet(self):
+        """Start the fleet with one alien probe."""
+        self.aliens.add(Alien(self.settings.alien_width))
+
     def _update_screen(self):
         """Draw and present the current frame."""
         self.screen.fill(self.settings.bg_color)
         for pulse in self.pulses:
             pulse.draw(self.screen)
         self.ship.blitme()
+        self.aliens.draw(self.screen)
         pygame.display.flip()
 
 

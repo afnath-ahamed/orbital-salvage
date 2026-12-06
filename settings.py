@@ -21,3 +21,6 @@ class Settings:
         self.pulse_height = 15
         self.pulse_color = (35, 90, 150)
         self.pulses_allowed = 4
+
+        # Alien probe width in pixels.
+        self.alien_width = 80
