@@ -28,6 +28,7 @@ class OrbitalSalvage:
         )
         pygame.display.set_caption("Orbital Salvage")
         self.stats = GameStats(self.settings)
+        self.game_active = True
         self.respawn_until = 0
         self.ship = Ship(self.screen, self.settings.ship_width)
         self.pulses = pygame.sprite.Group()
@@ -51,9 +52,9 @@ class OrbitalSalvage:
             self.clock.tick(60)
 
     def _gameplay_ready(self):
-        """Return whether the player has a ship and the pause has ended."""
+        """Return whether the round is active and the respawn pause has ended."""
         return (
-            self.stats.ships_left > 0
+            self.game_active
             and pygame.time.get_ticks() >= self.respawn_until
         )
 
@@ -95,7 +96,10 @@ class OrbitalSalvage:
             self.ship.moving_left = False
 
     def _fire_pulse(self):
-        """Add a pulse when there is room in the group."""
+        """Add a pulse when gameplay is ready and the group has room."""
+        if not self._gameplay_ready():
+            return
+
         if len(self.pulses) < self.settings.pulses_allowed:
             self.pulses.add(Pulse(self.settings, self.ship.rect.midtop))
 
@@ -171,16 +175,20 @@ class OrbitalSalvage:
             self._ship_hit()
 
     def _ship_hit(self):
-        """Deduct one ship and prepare a respawn if any remain."""
+        """Deduct one ship, then respawn or end the round."""
         self.stats.ships_left -= 1
         self.pulses.empty()
         self.aliens.empty()
         self.ship.center_ship()
 
-        if self.stats.ships_left > 0:
-            self.fleet_direction = 1
-            self._create_fleet()
-            self.respawn_until = pygame.time.get_ticks() + self.settings.respawn_delay_ms
+        if self.stats.ships_left == 0:
+            self.game_active = False
+            pygame.display.set_caption("Orbital Salvage — Game Over")
+            return
+
+        self.fleet_direction = 1
+        self._create_fleet()
+        self.respawn_until = pygame.time.get_ticks() + self.settings.respawn_delay_ms
 
     def _update_screen(self):
         """Draw and present the current frame."""
