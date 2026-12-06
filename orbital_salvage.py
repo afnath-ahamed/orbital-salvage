@@ -40,6 +40,7 @@ class OrbitalSalvage:
         """Handle pending window and keyboard events."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                # Shut down Pygame before exiting Python.
                 pygame.quit()
                 sys.exit()
             elif event.type == pygame.KEYDOWN:
@@ -49,6 +50,7 @@ class OrbitalSalvage:
 
     def _check_keydown_events(self, event):
         """Start movement or exit when a key is pressed."""
+        # A movement flag stays on so ship.update() can move the ship each frame.
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
@@ -59,6 +61,7 @@ class OrbitalSalvage:
 
     def _check_keyup_events(self, event):
         """Stop movement in the released direction."""
+        # Clear only the released direction. The other arrow may still be held.
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
