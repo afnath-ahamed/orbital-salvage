@@ -3,6 +3,7 @@ import sys
 import pygame
 
 from settings import Settings
+from ship import Ship
 
 
 class OrbitalSalvage:
@@ -23,6 +24,7 @@ class OrbitalSalvage:
             (self.settings.screen_width, self.settings.screen_height)
         )
         pygame.display.set_caption("Orbital Salvage")
+        self.ship = Ship(self.screen, self.settings.ship_width)
 
     def run_game(self):
         """Run the game loop until the window closes."""
@@ -34,8 +36,9 @@ class OrbitalSalvage:
                     pygame.quit()
                     sys.exit()
 
-            # Fill the window with the background color and show the frame.
+            # Fill the background, draw the ship, and show the frame.
             self.screen.fill(self.settings.bg_color)
+            self.ship.blitme()
             pygame.display.flip()
 
             # Limit the loop to about 60 frames per second.

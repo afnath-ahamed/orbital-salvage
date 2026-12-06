@@ -8,3 +8,6 @@ class Settings:
 
         # RGB values for a light-gray background.
         self.bg_color = (230, 230, 230)
+
+        # Ship width in pixels. The image's proportions determine its height.
+        self.ship_width = 96
