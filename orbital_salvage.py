@@ -2,7 +2,7 @@ import sys
 
 import pygame
 
-from alien import Alien
+from alien import Alien, load_alien_image
 from pulse import Pulse
 from settings import Settings
 from ship import Ship
@@ -90,8 +90,17 @@ class OrbitalSalvage:
                 self.pulses.remove(pulse)
 
     def _create_fleet(self):
-        """Start the fleet with one alien probe."""
-        self.aliens.add(Alien(self.settings.alien_width))
+        """Fill the playfield with evenly spaced alien probes."""
+        image = load_alien_image(self.settings.alien_width)
+        alien_width, alien_height = image.get_size()
+
+        # Leave a margin on the right and room above the recovery ship.
+        last_x = self.screen.get_width() - 2 * alien_width
+        last_y = self.ship.rect.top - 2 * alien_height
+
+        for y in range(alien_height, last_y + 1, 2 * alien_height):
+            for x in range(alien_width, last_x + 1, 2 * alien_width):
+                self.aliens.add(Alien(image, (x, y)))
 
     def _update_screen(self):
         """Draw and present the current frame."""
