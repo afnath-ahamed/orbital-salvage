@@ -3,6 +3,7 @@ import sys
 import pygame
 
 from alien import Alien, load_alien_image
+from button import Button
 from game_stats import GameStats
 from pulse import Pulse
 from settings import Settings
@@ -28,13 +29,15 @@ class OrbitalSalvage:
         )
         pygame.display.set_caption("Orbital Salvage")
         self.stats = GameStats(self.settings)
-        self.game_active = True
+        self.game_active = False
         self.respawn_until = 0
         self.ship = Ship(self.screen, self.settings.ship_width)
         self.pulses = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
         self.fleet_direction = 1  # 1 moves right, -1 moves left.
         self._create_fleet()
+        self.play_button = Button(self.screen, "Play")
+        pygame.mouse.set_visible(True)
 
     def run_game(self):
         """Run the game loop until the window closes."""
@@ -69,12 +72,19 @@ class OrbitalSalvage:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if self.play_button.rect.collidepoint(event.pos):
+                    self._start_game()
 
     def _check_keydown_events(self, event):
         """Start movement or exit when a key is pressed."""
         if event.key in (pygame.K_q, pygame.K_ESCAPE):
             pygame.quit()
             sys.exit()
+
+        if event.key == pygame.K_RETURN:
+            self._start_game()
+            return
 
         if not self._gameplay_ready():
             return
@@ -94,6 +104,23 @@ class OrbitalSalvage:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = False
+
+    def _start_game(self):
+        """Start a fresh round from the Play screen or Game Over."""
+        if self.game_active:
+            return
+
+        self.stats.reset_stats()
+        self.pulses.empty()
+        self.aliens.empty()
+        self.ship.center_ship()
+        self.fleet_direction = 1
+        self.respawn_until = 0
+        self._create_fleet()
+
+        pygame.display.set_caption("Orbital Salvage")
+        pygame.mouse.set_visible(False)
+        self.game_active = True
 
     def _fire_pulse(self):
         """Add a pulse when gameplay is ready and the group has room."""
@@ -184,6 +211,7 @@ class OrbitalSalvage:
         if self.stats.ships_left == 0:
             self.game_active = False
             pygame.display.set_caption("Orbital Salvage — Game Over")
+            pygame.mouse.set_visible(True)
             return
 
         self.fleet_direction = 1
@@ -197,6 +225,8 @@ class OrbitalSalvage:
             pulse.draw(self.screen)
         self.ship.blitme()
         self.aliens.draw(self.screen)
+        if not self.game_active:
+            self.play_button.draw_button()
         pygame.display.flip()
 
 
