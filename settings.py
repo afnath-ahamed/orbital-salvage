@@ -22,8 +22,9 @@ class Settings:
         self.pulse_color = (35, 90, 150)
         self.pulses_allowed = 4
 
-        # Alien probe width in pixels.
+        # Alien probe dimensions and scoring.
         self.alien_width = 80
+        self.probe_points = 50
 
         # Fleet speed is measured in pixels per update.
         self.alien_base_speed = 1.0

@@ -6,6 +6,7 @@ from alien import Alien, load_alien_image
 from button import Button
 from game_stats import GameStats
 from pulse import Pulse
+from scoreboard import Scoreboard
 from settings import Settings
 from ship import Ship
 
@@ -29,6 +30,7 @@ class OrbitalSalvage:
         )
         pygame.display.set_caption("Orbital Salvage")
         self.stats = GameStats(self.settings)
+        self.scoreboard = Scoreboard(self.screen, self.stats)
         self.game_active = False
         self.respawn_until = 0
         self.ship = Ship(self.screen, self.settings.ship_width)
@@ -112,6 +114,7 @@ class OrbitalSalvage:
 
         self.settings.initialize_dynamic_settings()
         self.stats.reset_stats()
+        self.scoreboard.prep_score()
         self.pulses.empty()
         self.aliens.empty()
         self.ship.center_ship()
@@ -187,6 +190,14 @@ class OrbitalSalvage:
             True,
         )
 
+        if collisions:
+            hit_probes = set()
+            for probes in collisions.values():
+                hit_probes.update(probes)
+
+            self.stats.score += self.settings.probe_points * len(hit_probes)
+            self.scoreboard.prep_score()
+
         if collisions and not self.aliens:
             self.pulses.empty()
             self.fleet_direction = 1
@@ -227,6 +238,7 @@ class OrbitalSalvage:
             pulse.draw(self.screen)
         self.ship.blitme()
         self.aliens.draw(self.screen)
+        self.scoreboard.show_score()
         if not self.game_active:
             self.play_button.draw_button()
         pygame.display.flip()
