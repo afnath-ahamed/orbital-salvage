@@ -4,7 +4,9 @@ Orbital Salvage is a Python arcade game in development, built with Pygame. Pilot
 
 ## Project status
 
-The integrated game is playable from **Play** through **Game Over** and restart. Hit probes with pulses to earn points, and clear the fleet to advance a level and face a faster wave. The scoreboard shows your score, session best, level, and remaining ships. Each round starts with three ships. After the third loss, the title bar shows **Game Over** and Play returns. Starting a new round resets the score, level, ships, and fleet speed while keeping the session best.
+The integrated game is playable from **Play** through **Game Over** and restart. Hit probes with pulses to earn points, and clear the fleet to advance a level and face a faster wave. The scoreboard shows your score, all-time Best, level, and remaining ships. Each round starts with three ships. After the third loss, the title bar shows **Game Over** and Play returns. Starting a new round resets the score, level, ships, and fleet speed while keeping Best.
+
+New records are saved to `~/.orbital-salvage/high_score.json` in your home directory and restored on launch. If a save fails, the game keeps the new Best in memory and reports the error in the terminal. [High-score persistence walkthrough](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#91-exercise-14-5--save-an-all-time-high-score)
 
 The Phase 04 guide covers the file structure, object relationships, and frame-by-frame data flow. It also explains how the finished controller updates the scoreboard and compares the game’s settings with the workbook. [Project integration guide](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#7-phase-04--project-integration) · [Final controller and scoreboard walkthrough](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#75-final-integrated-main-controller) · [Final game settings](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#77-final-game-settings--quick-reference)
 
@@ -56,7 +58,7 @@ Use the 32-check plan to verify a complete round. The troubleshooting guide poin
 
 ## Run the tests
 
-After setup, run the unit tests from the repository root. They cover game settings, fleet difficulty, and round statistics without opening a window.
+After setup, run the unit tests from the repository root. They cover game settings, fleet difficulty, round statistics, and high-score storage without opening a window.
 
 **Windows PowerShell**
 
@@ -70,7 +72,7 @@ After setup, run the unit tests from the repository root. They cover game settin
 ./.venv/bin/python -m pytest -q
 ```
 
-Expected result is **11 passed**. [Phase 05 pytest walkthrough](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#automated-testing-with-pytest)
+Expected result is **25 passed**. [Phase 05 pytest walkthrough](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#automated-testing-with-pytest)
 
 ## Game assets
 

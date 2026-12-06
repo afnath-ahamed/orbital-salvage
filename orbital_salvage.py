@@ -9,6 +9,7 @@ from pulse import Pulse
 from scoreboard import Scoreboard
 from settings import Settings
 from ship import Ship
+from storage import ScoreStorage
 
 
 class OrbitalSalvage:
@@ -30,6 +31,8 @@ class OrbitalSalvage:
         )
         pygame.display.set_caption("Orbital Salvage")
         self.stats = GameStats(self.settings)
+        self.storage = ScoreStorage()
+        self.stats.high_score = self.storage.load_high_score()
         self.game_active = False
         self.respawn_until = 0
         self.ship = Ship(self.screen, self.settings.ship_width)
@@ -200,6 +203,10 @@ class OrbitalSalvage:
             self.scoreboard.prep_score()
             if self.stats.update_high_score():
                 self.scoreboard.prep_high_score()
+                try:
+                    self.storage.save_high_score(self.stats.high_score)
+                except OSError as error:
+                    print(f"Unable to save high score: {error}", file=sys.stderr)
 
         if collisions and not self.aliens:
             self.pulses.empty()
