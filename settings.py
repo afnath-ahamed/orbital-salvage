@@ -25,10 +25,25 @@ class Settings:
         # Alien probe width in pixels.
         self.alien_width = 80
 
-        # Fleet movement in pixels.
-        self.alien_speed = 1.0  # Horizontal pixels per update
-        self.fleet_drop = 10    # Vertical pixels per turn
+        # Fleet speed is measured in pixels per update.
+        self.alien_base_speed = 1.0
+        self.alien_speed_multiplier = 1.1
+        self.alien_max_speed = 3.0
+        self.fleet_drop = 10
 
         # Starting ships and the pause after losing one.
         self.ship_limit = 3
         self.respawn_delay_ms = 500
+
+        self.initialize_dynamic_settings()
+
+    def initialize_dynamic_settings(self):
+        """Restore the starting fleet speed for a new round."""
+        self.alien_speed = self.alien_base_speed
+
+    def increase_difficulty(self):
+        """Speed up the next fleet within the configured limit."""
+        self.alien_speed = min(
+            self.alien_speed * self.alien_speed_multiplier,
+            self.alien_max_speed,
+        )

@@ -110,6 +110,7 @@ class OrbitalSalvage:
         if self.game_active:
             return
 
+        self.settings.initialize_dynamic_settings()
         self.stats.reset_stats()
         self.pulses.empty()
         self.aliens.empty()
@@ -190,6 +191,7 @@ class OrbitalSalvage:
             self.pulses.empty()
             self.fleet_direction = 1
             self._create_fleet()
+            self.settings.increase_difficulty()
 
     def _check_ship_damage(self):
         """Check whether the ship or the bottom edge was reached."""
