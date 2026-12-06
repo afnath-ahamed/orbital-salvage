@@ -2,7 +2,7 @@ import pygame
 
 
 class Scoreboard:
-    """Prepare and draw the current and best scores."""
+    """Prepare and draw the level and scores."""
 
     def __init__(self, screen, stats):
         self.screen = screen
@@ -10,6 +10,7 @@ class Scoreboard:
         self.font = pygame.font.Font(None, 48)
         self.prep_score()
         self.prep_high_score()
+        self.prep_level()
 
     def prep_score(self):
         """Render the exact score and align it to the upper-right corner."""
@@ -29,7 +30,16 @@ class Scoreboard:
             midtop=(self.screen.get_rect().centerx, self.score_rect.top)
         )
 
+    def prep_level(self):
+        """Render the current level in the upper-left corner."""
+        level_text = f"Level: {self.stats.level:,}"
+        self.level_image = self.font.render(level_text, True, (30, 30, 30))
+        self.level_rect = self.level_image.get_rect(
+            topleft=(20, self.score_rect.top)
+        )
+
     def show_score(self):
-        """Draw the prepared score and high-score images."""
+        """Draw the prepared HUD images."""
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.high_score_image, self.high_score_rect)
+        self.screen.blit(self.level_image, self.level_rect)
