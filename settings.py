@@ -11,3 +11,6 @@ class Settings:
 
         # Ship width in pixels. The image's proportions determine its height.
         self.ship_width = 96
+
+        # Horizontal movement in pixels per update.
+        self.ship_speed = 1.5

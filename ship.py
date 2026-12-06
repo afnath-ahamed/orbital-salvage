@@ -21,6 +21,23 @@ class Ship:
         self.rect = self.image.get_rect()
         self.rect.midbottom = self.screen.get_rect().midbottom
 
+        # Keep the fractional position separately from the drawing rectangle.
+        self.x = float(self.rect.x)
+        self.moving_left = False
+        self.moving_right = False
+
+    def update(self, speed):
+        """Move the ship horizontally and keep it inside the window."""
+        if self.moving_right:
+            self.x += speed
+        if self.moving_left:
+            self.x -= speed
+
+        # Clamp the ship's left edge so its entire rectangle stays on screen.
+        max_x = self.screen.get_width() - self.rect.width
+        self.x = max(0.0, min(self.x, max_x))
+        self.rect.x = int(self.x)
+
     def blitme(self):
         """Draw the ship at its current position."""
         self.screen.blit(self.image, self.rect)

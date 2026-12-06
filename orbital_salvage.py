@@ -30,17 +30,39 @@ class OrbitalSalvage:
         """Run the game loop until the window closes."""
         while True:
             self._check_events()
+            self.ship.update(self.settings.ship_speed)
             self._update_screen()
 
             # Limit the loop to about 60 frames per second.
             self.clock.tick(60)
 
     def _check_events(self):
-        """Handle pending window events."""
+        """Handle pending window and keyboard events."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            elif event.type == pygame.KEYDOWN:
+                self._check_keydown_events(event)
+            elif event.type == pygame.KEYUP:
+                self._check_keyup_events(event)
+
+    def _check_keydown_events(self, event):
+        """Start movement or exit when a key is pressed."""
+        if event.key == pygame.K_RIGHT:
+            self.ship.moving_right = True
+        elif event.key == pygame.K_LEFT:
+            self.ship.moving_left = True
+        elif event.key in (pygame.K_q, pygame.K_ESCAPE):
+            pygame.quit()
+            sys.exit()
+
+    def _check_keyup_events(self, event):
+        """Stop movement in the released direction."""
+        if event.key == pygame.K_RIGHT:
+            self.ship.moving_right = False
+        elif event.key == pygame.K_LEFT:
+            self.ship.moving_left = False
 
     def _update_screen(self):
         """Draw and present the current frame."""
