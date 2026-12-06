@@ -4,7 +4,7 @@ Orbital Salvage is a Python arcade game in development, built with Pygame. Pilot
 
 ## Project status
 
-Phase 01 is complete. The current build opens a Pygame window, lets you move the recovery craft, and fires blue pulses. Chapter 13 starts with adding the first enemy.
+Phase 02 is complete. The current build has a moving alien fleet, pulse collisions, fleet regeneration, and three ships per round. The title bar shows **Game Over** after the third ship loss. Chapter 14 adds the Play interface and scoring.
 
 ## Setup
 
@@ -30,7 +30,7 @@ python3 -m venv .venv
 
 In VS Code, open the Command Palette and run **Python: Select Interpreter**. Choose `.venv\Scripts\python.exe` on Windows or `.venv/bin/python` on macOS and Linux.
 
-## Run Phase 01
+## Run Phase 02
 
 After setup, launch the game from the repository root.
 
