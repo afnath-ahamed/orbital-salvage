@@ -52,6 +52,8 @@ Click **Play** or press **Enter** to start or restart. Hold **Left** or **Right*
 
 See the opening and active gameplay screens and follow a round from Play to Game Over. [Practical game preview](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#78-practical-game-preview)
 
+Use the 32-check plan to verify a complete round and troubleshoot failed checks. [Phase 05 acceptance checklist](https://github.com/afnath-ahamed/AI-Engineering/tree/main/01-python-mathematics/01-python/02-game-development/chapters-12-14#project-acceptance-checklist)
+
 ## Game assets
 
 - `assets/images/ship.png` is the player recovery craft.
