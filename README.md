@@ -24,12 +24,17 @@
 
 ## Quick start
 
-Install **Python 3.12**, then download the source archive from the [latest release](https://github.com/afnath-ahamed/orbital-salvage/releases/latest) or clone the repository.
+Install **Python 3.12**, then choose how to get the source.
+
+- **Download a ZIP.** Choose **Source code (zip)** from the latest release, extract it, and open a terminal in the extracted project folder. [Latest release](https://github.com/afnath-ahamed/orbital-salvage/releases/latest)
+- **Clone with Git.** Run the commands below.
 
 ```sh
 git clone https://github.com/afnath-ahamed/orbital-salvage.git
 cd orbital-salvage
 ```
+
+From the project folder, run the commands for your platform.
 
 ### Windows PowerShell
 
