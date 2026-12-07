@@ -90,4 +90,4 @@ From the repository root, run the unit tests for settings, fleet difficulty, rou
 ./.venv/bin/python -m pytest -q
 ```
 
-The [test suite](tests/) covers settings, round statistics, and high-score persistence. [GitHub Actions](https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml) runs it on Windows, Linux, and macOS.
+The [test suite](tests/) covers settings, round statistics, and high-score persistence. [GitHub Actions](https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml) runs it on Windows and Linux.
