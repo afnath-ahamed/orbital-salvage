@@ -3,6 +3,14 @@
 <p align="center">A 2D desktop arcade game built with Python and Pygame. Clear waves of alien probes and beat your all-time best.</p>
 
 <p align="center">
+  <a href="https://github.com/afnath-ahamed/orbital-salvage/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/afnath-ahamed/orbital-salvage?label=release"></a>
+  <a href="https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml"><img alt="GitHub Actions test status" src="https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml/badge.svg?branch=main"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white">
+  <img alt="Pygame 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-1E6B50">
+</p>
+
+<p align="center">
+  <a href="https://github.com/afnath-ahamed/orbital-salvage/releases/latest">Latest release</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#controls">Controls</a> ·
   <a href="#technical-overview">Technical overview</a> ·
@@ -16,7 +24,7 @@
 
 ## Quick start
 
-Clone the repository with Git, then run the commands for your platform. The project uses **Python 3.12**.
+The game runs from Python source. Use **Python 3.12** and open a terminal in the project folder. Download the source archive from the [latest release](https://github.com/afnath-ahamed/orbital-salvage/releases/latest) or clone the repository.
 
 ```sh
 git clone https://github.com/afnath-ahamed/orbital-salvage.git
@@ -82,4 +90,4 @@ From the repository root, run the unit tests for settings, fleet difficulty, rou
 ./.venv/bin/python -m pytest -q
 ```
 
-The [test suite](tests/) contains **25 passing tests** for settings, round statistics, and high-score persistence.
+The [test suite](tests/) covers settings, round statistics, and high-score persistence. [GitHub Actions](https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml) runs it on Windows, Linux, and macOS.
