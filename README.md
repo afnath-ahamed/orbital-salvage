@@ -1,19 +1,22 @@
-<p align="center">
-  <img src="assets/images/ship.png" alt="" width="120">
-</p>
-
 <h1 align="center">Orbital Salvage</h1>
 
-<p align="center"><strong>Clear waves of alien probes and beat your all-time best.</strong></p>
+<p align="center"><strong>2D Space Arcade Game · Python &amp; Pygame</strong></p>
 
 <p align="center">
-  <a href="https://github.com/afnath-ahamed/orbital-salvage/releases/latest"><img alt="Download the latest source release" src="https://img.shields.io/github/v/release/afnath-ahamed/orbital-salvage?label=Download"></a>
+  <a href="assets/screenshots/gameplay.png"><img src="assets/screenshots/project-preview.png" alt="Orbital Salvage artwork alongside an in-game frame showing the probe fleet, pulses, and scoreboard." width="880"></a>
+</p>
+
+<p align="center">Pilot a recovery ship, clear increasingly fast probe waves, and beat your all-time best.</p>
+
+<p align="center">
+  <a href="https://github.com/afnath-ahamed/orbital-salvage/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/afnath-ahamed/orbital-salvage?label=Release"></a>
   <a href="https://github.com/afnath-ahamed/AI-Engineering/blob/main/01-python-mathematics/01-python/02-game-development/chapters-12-14/README.md"><img alt="Chapters 12–14 project guide" src="https://img.shields.io/badge/Project%20guide-4B61A5"></a>
   <a href="https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml"><img alt="GitHub Actions test status" src="https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml/badge.svg?branch=main"></a>
 </p>
 
 <p align="center">
-  <a href="assets/screenshots/gameplay.png"><img src="assets/screenshots/project-preview.png" alt="Orbital Salvage artwork alongside an in-game frame showing the probe fleet, pulses, and scoreboard." width="880"></a>
+  <a href="https://docs.python.org/3.12/"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" height="16"></a>
+  <a href="https://pypi.org/project/pygame/2.6.1/"><img alt="Pygame 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-1E6B50" height="16"></a>
 </p>
 
 <a name="setup"></a>
@@ -21,12 +24,7 @@
 
 ## Quick start
 
-Orbital Salvage is a desktop arcade game built with Python and Pygame. Install **Python 3.12**, then download the source archive from the [latest release](https://github.com/afnath-ahamed/orbital-salvage/releases/latest) or clone the repository.
-
-<p>
-  <a href="https://docs.python.org/3.12/"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white"></a>
-  <a href="https://pypi.org/project/pygame/2.6.1/"><img alt="Pygame 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-1E6B50"></a>
-</p>
+Install **Python 3.12**, then download the source archive from the [latest release](https://github.com/afnath-ahamed/orbital-salvage/releases/latest) or clone the repository.
 
 ```sh
 git clone https://github.com/afnath-ahamed/orbital-salvage.git
