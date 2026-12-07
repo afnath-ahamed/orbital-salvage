@@ -96,3 +96,7 @@ From the repository root, run the unit tests for settings, fleet difficulty, rou
 ```
 
 The [test suite](tests/) covers settings, round statistics, and high-score persistence. [GitHub Actions](https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml) runs it on Windows and Linux.
+
+## License
+
+The source code and documentation are licensed under the [MIT License](LICENSE). The artwork and screenshots are excluded from that license.
