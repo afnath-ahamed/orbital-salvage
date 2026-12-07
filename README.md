@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/afnath-ahamed/orbital-salvage/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/afnath-ahamed/orbital-salvage?label=release"></a>
   <a href="https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml"><img alt="GitHub Actions test status" src="https://github.com/afnath-ahamed/orbital-salvage/actions/workflows/tests.yml/badge.svg?branch=main"></a>
-  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white">
-  <img alt="Pygame 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-1E6B50">
+  <a href="https://docs.python.org/3.12/"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white"></a>
+  <a href="https://pypi.org/project/pygame/2.6.1/"><img alt="Pygame 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-1E6B50"></a>
 </p>
 
 <p align="center">
