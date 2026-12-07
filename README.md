@@ -3,7 +3,7 @@
 <p align="center"><strong>2D Space Arcade Game · Python &amp; Pygame</strong></p>
 
 <p align="center">
-  <a href="assets/screenshots/gameplay.png"><img src="assets/screenshots/project-preview.png" alt="Orbital Salvage artwork alongside an in-game frame showing the probe fleet, pulses, and scoreboard." width="880"></a>
+  <a href="assets/screenshots/gameplay.png"><img src="assets/screenshots/project-preview.png" alt="Orbital Salvage cover art showing the recovery ship firing at a fleet of probes in orbit." width="880"></a>
 </p>
 
 <p align="center">Pilot a recovery ship, clear increasingly fast probe waves, and beat your all-time best.</p>
